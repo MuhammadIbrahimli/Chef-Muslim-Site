@@ -1,235 +1,81 @@
-# Необходимая информация для заполнения сайта Chef Muslim
+# Content and Assets Needed for the Chef Muslim Website
 
-## 📋 Список данных, которые нужно предоставить
+The site structure and interface are in place, but several restaurant details and menu items still use placeholders or empty data. This checklist describes what is needed to complete the public site.
 
-### 1. 📞 КОНТАКТНАЯ ИНФОРМАЦИЯ
+## 1. Contact information
 
-#### Адрес ресторана
-- **Текущее значение:** "Ваш адрес будет здесь" (placeholder)
-- **Где используется:** Секция "Свяжитесь с нами" и футер
-- **Нужно предоставить:** Полный адрес ресторана (улица, дом, город, страна)
-- **Пример:** "ул. Низами, 123, Баку, Азербайджан"
+Provide the real values used in the Contact section and footer:
 
-#### Телефон
-- **Текущее значение:** "+7 (XXX) XXX-XX-XX" (placeholder)
-- **Где используется:** Секция "Свяжитесь с нами" и футер
-- **Нужно предоставить:** Номер телефона в международном формате
-- **Пример:** "+994 12 123-45-67" или "+7 (495) 123-45-67"
+- **Restaurant address:** full street address, city, and country
+- **Phone:** international format, for example `+994 12 123-45-67`
+- **Email:** a working address for customer enquiries
+- **Opening hours:** the actual schedule, including different hours by day if applicable
 
-#### Email
-- **Текущее значение:** "info@chefmuslim.com" (примерный)
-- **Где используется:** Секция "Свяжитесь с нами" и футер
-- **Нужно предоставить:** Реальный email адрес для связи
-- **Пример:** "info@chefmuslim.az" или другой рабочий email
+Current values are placeholders or examples. Verify them before publishing.
 
-#### Часы работы
-- **Текущее значение:** "Пн-Вс: 10:00 - 22:00" (примерные)
-- **Где используется:** Секция "Свяжитесь с нами"
-- **Нужно предоставить:** Реальные часы работы ресторана
-- **Пример:** "Понедельник - Воскресенье: 10:00 - 23:00" или более детальное расписание
+## 2. Social links
 
----
+Replace placeholder links in the footer with the restaurant's actual profiles:
 
-### 2. 🌐 СОЦИАЛЬНЫЕ СЕТИ
+- Instagram profile URL
+- Telegram channel or bot URL
+- WhatsApp chat URL or contact number
 
-#### Instagram
-- **Текущее значение:** "#" (placeholder)
-- **Где используется:** Футер сайта
-- **Нужно предоставить:** Полная ссылка на Instagram профиль
-- **Пример:** "https://www.instagram.com/chefmuslim" или "https://instagram.com/chefmuslim"
+## 3. Menu
 
-#### Telegram
-- **Текущее значение:** "#" (placeholder)
-- **Где используется:** Футер сайта
-- **Нужно предоставить:** Полная ссылка на Telegram канал/бот
-- **Пример:** "https://t.me/chefmuslim" или "@chefmuslim"
+The menu data is currently empty. Add items in `src/utils/menuData.js` to one of these categories:
 
-#### WhatsApp
-- **Текущее значение:** "#" (placeholder)
-- **Где используется:** Футер сайта
-- **Нужно предоставить:** Полная ссылка на WhatsApp или номер для связи
-- **Пример:** "https://wa.me/994121234567" или номер телефона
+- `appetizers`
+- `main`
+- `desserts`
+- `sets`
 
----
+Each item needs a unique ID, name, price, and category. A description is recommended. The dish finder can use optional tags and attributes such as `spicy`, `meat`, `fish`, `vegetarian`, and `light`.
 
-### 3. 🍽️ МЕНЮ РЕСТОРАНА
+Example:
 
-**Текущее состояние:** Меню полностью пустое (все категории пустые)
-
-#### Структура данных для каждого блюда:
-
-```javascript
+```js
 {
-  id: "уникальный-id",           // Уникальный идентификатор
-  name: "Название блюда",        // Название на всех языках (или основное название)
-  description: "Описание...",    // Описание блюда
-  price: "25 AZN",              // Цена (можно в любой валюте)
-  category: "appetizers",        // Категория: "appetizers", "main", "desserts", "sets"
-  
-  // Опциональные поля для AI-помощника:
-  tags: ["острый", "мясо"],     // Теги для поиска
-  spicy: true/false,            // Острое блюдо?
-  meat: true/false,             // Содержит мясо?
-  fish: true/false,             // Содержит рыбу?
-  vegetarian: true/false,       // Вегетарианское?
-  light: true/false             // Легкое/диетическое?
+  id: "hummus",
+  name: "Hummus with pita",
+  description: "Classic hummus with olive oil and spices",
+  price: "12 AZN",
+  category: "appetizers",
+  tags: ["vegetarian", "light"],
+  vegetarian: true
 }
 ```
 
-#### Категории меню:
+Menu data can be supplied as a spreadsheet, CSV, text list, or JSON. At minimum, include the dish name, price, and category.
 
-1. **Закуски (Appetizers)** - `appetizers`
-   - Нужно предоставить: список закусок с названиями, описаниями и ценами
+## 4. Images
 
-2. **Основные блюда (Main Courses)** - `main`
-   - Нужно предоставить: список основных блюд с названиями, описаниями и ценами
+Images are optional, but they make the site more complete:
 
-3. **Десерты (Desserts)** - `desserts`
-   - Нужно предоставить: список десертов с названиями, описаниями и ценами
+- **About section:** restaurant interior, kitchen team, or prepared dishes; recommended minimum 800×600 px
+- **Menu items:** dish photos; recommended minimum 400×300 px
+- **Hero section:** restaurant or food image; recommended minimum 1920×1080 px
 
-4. **Сеты (Sets)** - `sets`
-   - Нужно предоставить: список сетов/комплексных обедов с названиями, описаниями и ценами
+Use JPG or PNG. If dish photos are unavailable, the menu cards can retain their current gradient backgrounds.
 
-#### Формат предоставления меню:
+## 5. Restaurant and assistant content
 
-Вы можете предоставить меню в любом удобном формате:
-- Excel/CSV файл
-- Текстовый файл
-- Просто списком в сообщении
-- JSON формат (если удобно)
+The About section already has basic translated copy. Provide updated text if the restaurant's story, philosophy, or positioning should be different.
 
-**Минимально необходимая информация для каждого блюда:**
-- Название
-- Описание (желательно)
-- Цена
-- Категория
+The assistant's responses currently use Russian wording. If multilingual assistant replies are required, provide the approved response content for Azerbaijani and English as well.
 
-**Дополнительно (для улучшения работы AI-помощника):**
-- Теги (острый, мясо, рыба, вегетарианское, легкое и т.д.)
+## 6. Search metadata
 
----
+The page title is currently set to a sample description. Provide the final browser/search title and a concise meta description of about 150–160 characters.
 
-### 4. 🖼️ ИЗОБРАЖЕНИЯ
+## Completion priorities
 
-#### Изображение для секции "О нас"
-- **Текущее состояние:** Пустой placeholder (серый блок)
-- **Где используется:** Секция "О нас" (About)
-- **Нужно предоставить:** Фотография интерьера ресторана, команды поваров или готовых блюд
-- **Рекомендуемый размер:** Минимум 800x600px, формат JPG/PNG
+**Needed before launch:** verified address, phone, email, opening hours, real social links, and at least the main menu items.
 
-#### Изображения для блюд в меню
-- **Текущее состояние:** Градиентный фон (зеленый градиент)
-- **Где используется:** Карточки блюд в разделе "Меню"
-- **Нужно предоставить:** Фотографии каждого блюда (опционально, но желательно)
-- **Рекомендуемый размер:** Минимум 400x300px, формат JPG/PNG
-- **Примечание:** Если изображений нет, можно оставить градиентный фон
+**Recommended:** About and menu photography, plus a Hero image.
 
-#### Фоновое изображение для Hero секции (главная страница)
-- **Текущее состояние:** Темный overlay без изображения
-- **Где используется:** Главная секция сайта (Hero)
-- **Нужно предоставить:** Красивое фоновое изображение ресторана или блюд (опционально)
-- **Рекомендуемый размер:** Минимум 1920x1080px, формат JPG/PNG
+**Optional improvements:** expanded restaurant copy, SEO description, and reviewed assistant responses in all supported languages.
 
----
+## Current implementation
 
-### 5. 📝 ДОПОЛНИТЕЛЬНЫЕ ТЕКСТЫ (опционально)
-
-#### Описание ресторана
-- **Текущее состояние:** Есть базовые тексты на всех языках
-- **Где используется:** Секция "О нас"
-- **Нужно предоставить:** Если хотите изменить/дополнить тексты о ресторане, его философии, истории
-
-#### Ответы AI-помощника
-- **Текущее состояние:** Ответы AI на русском языке
-- **Где используется:** Секция "ИИ-Помощник"
-- **Нужно предоставить:** Если хотите, чтобы ответы AI были на всех языках (сейчас только на русском)
-
----
-
-### 6. 🔍 МЕТАДАННЫЕ САЙТА
-
-#### Заголовок страницы (Title)
-- **Текущее значение:** "Chef Muslim - Халяльная кухня премиум класса"
-- **Где используется:** Вкладка браузера, поисковые системы
-- **Нужно предоставить:** Если хотите изменить заголовок
-
-#### Описание сайта (Meta Description)
-- **Текущее состояние:** Не задано
-- **Где используется:** Поисковые системы
-- **Нужно предоставить:** Краткое описание ресторана для поисковых систем (150-160 символов)
-
----
-
-## 📊 ПРИОРИТЕТЫ ЗАПОЛНЕНИЯ
-
-### 🔴 КРИТИЧЕСКИ ВАЖНО (для запуска сайта):
-1. ✅ Контактная информация (адрес, телефон, email)
-2. ✅ Часы работы
-3. ✅ Меню ресторана (хотя бы основные блюда)
-4. ✅ Ссылки на социальные сети
-
-### 🟡 ЖЕЛАТЕЛЬНО (для полноценной работы):
-5. ✅ Изображение для секции "О нас"
-6. ✅ Изображения для блюд (или можно оставить градиент)
-7. ✅ Фоновое изображение для Hero секции
-
-### 🟢 ОПЦИОНАЛЬНО (для улучшения):
-8. ✅ Дополнительные тексты о ресторане
-9. ✅ Метаданные для SEO
-10. ✅ Многоязычные ответы AI-помощника
-
----
-
-## 📝 ПРИМЕР ФОРМАТА ДАННЫХ
-
-### Пример меню (текстовый формат):
-
-```
-ЗАКУСКИ:
-1. Хумус с питой
-   Описание: Классический хумус с оливковым маслом и специями
-   Цена: 12 AZN
-   Теги: вегетарианское, легкое
-
-2. Фалафель (6 шт)
-   Описание: Хрустящие шарики из нута с тахини
-   Цена: 15 AZN
-   Теги: вегетарианское
-
-ОСНОВНЫЕ БЛЮДА:
-1. Шашлык из баранины
-   Описание: Нежное мясо баранины на углях с овощами
-   Цена: 35 AZN
-   Теги: мясо, традиционное
-
-2. Плов с бараниной
-   Описание: Классический азербайджанский плов
-   Цена: 28 AZN
-   Теги: мясо, традиционное
-```
-
----
-
-## ✅ ЧТО УЖЕ ГОТОВО
-
-- ✅ Структура сайта
-- ✅ Дизайн и стилизация
-- ✅ Многоязычность (русский, азербайджанский, английский)
-- ✅ AI-помощник (логика работы готова, нужны только данные меню)
-- ✅ Форма обратной связи
-- ✅ Адаптивный дизайн для всех устройств
-- ✅ Навигация и все секции
-
----
-
-## 🚀 СЛЕДУЮЩИЕ ШАГИ
-
-После того, как вы предоставите данные:
-1. Я заполню файл `src/utils/menuData.js` данными меню
-2. Обновлю контактную информацию в компонентах `Contact.jsx` и `Footer.jsx`
-3. Добавлю ссылки на социальные сети в `Footer.jsx`
-4. При необходимости добавлю изображения (если вы их предоставите)
-5. Обновлю переводы, если нужно
-
-**Готов принять данные в любом удобном для вас формате!** 🎉
-
+The repository already includes the site layout, responsive styles, Russian/Azerbaijani/English interface translations, the dish finder, a contact form, and menu data helpers. Once the restaurant content is supplied, update `src/utils/menuData.js`, the contact and footer components, and the relevant translation entries.
