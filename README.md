@@ -1,111 +1,47 @@
-# Chef Muslim - React Website
+# Chef Muslim Website
 
-Современный веб-сайт для ресторана Chef Muslim, построенный на React с использованием Vite.
+A responsive, multilingual restaurant website for Chef Muslim. The React application presents restaurant information, a categorized menu, contact details, and an AI-assisted dish finder. The interface includes Russian, Azerbaijani, and English translations.
 
-## Возможности
+## Features
 
-- 🌐 **Многоязычность**: Русский, Азербайджанский, Английский
-- 🎨 **Современный дизайн**: Белая цветовая схема с зелеными акцентами
-- 📱 **Адаптивный дизайн**: Оптимизирован для всех устройств
-- 🤖 **ИИ-помощник**: Интеллектуальный подбор блюд на основе предпочтений
-- ⚡ **Быстрая загрузка**: Оптимизированный сборкой через Vite
+- Restaurant landing page with About, Menu, Contact, and footer sections
+- Language switching for Russian, Azerbaijani, and English
+- Menu filtering and menu data helpers
+- AI-assisted dish discovery based on menu items and preferences
+- Responsive styling
 
-## Установка и запуск
+The current menu data and contact details contain placeholders. See [REQUIRED_DATA.md](REQUIRED_DATA.md) for the content and assets needed to complete the site.
 
-### Установка зависимостей
+## Development
+
+Requires Node.js and npm.
 
 ```bash
+git clone https://github.com/MuhammadIbrahimli/Chef-Muslim-Site.git
+cd Chef-Muslim-Site
 npm install
-```
-
-### Запуск в режиме разработки
-
-```bash
 npm run dev
 ```
 
-Сайт будет доступен по адресу: `http://localhost:5173`
+Open the local URL printed by Vite (normally `http://localhost:5173`).
 
-### Сборка для продакшена
+## Build
 
 ```bash
 npm run build
-```
-
-### Предварительный просмотр продакшен сборки
-
-```bash
 npm run preview
 ```
 
-## Структура проекта
+The Vite build outputs static files to `dist/`. The repository currently includes a GitHub Pages base path in its Vite configuration.
 
-```
-chef-site/
-├── src/
-│   ├── components/         # React компоненты
-│   │   ├── Navbar.jsx
-│   │   ├── Hero.jsx
-│   │   ├── About.jsx
-│   │   ├── Menu.jsx
-│   │   ├── AIAssistant.jsx
-│   │   ├── Contact.jsx
-│   │   └── Footer.jsx
-│   ├── hooks/             # React хуки
-│   │   └── useLanguage.js
-│   ├── utils/             # Утилиты
-│   │   ├── translations.js
-│   │   └── menuData.js
-│   ├── styles/            # CSS стили
-│   │   ├── index.css
-│   │   └── App.css
-│   ├── App.jsx            # Главный компонент
-│   └── main.jsx           # Точка входа
-├── index.html
-├── package.json
-├── vite.config.js
-└── README.md
-```
+## Updating menu data
 
-## Добавление меню
+Menu items and categories are defined in `src/utils/menuData.js`. Use the existing `addMenuItems` and `setMenuData` helpers and follow the data requirements in [REQUIRED_DATA.md](REQUIRED_DATA.md).
 
-Для добавления меню используйте функции в `src/utils/menuData.js`:
+## Technology
 
-```javascript
-import { addMenuItems } from './utils/menuData'
+React 18, Vite, JavaScript, and CSS.
 
-// Добавление закусок
-addMenuItems('appetizers', [
-  {
-    id: 1,
-    name: 'Салат овощной',
-    description: 'Свежие овощи с заправкой',
-    price: '250₽',
-    category: 'appetizers'
-  }
-])
+## License
 
-// Или установка полного меню
-import { setMenuData } from './utils/menuData'
-
-setMenuData({
-  appetizers: [...],
-  main: [...],
-  desserts: [...],
-  sets: [...]
-})
-```
-
-Подробная информация о структуре меню находится в файле `MENU_STRUCTURE.md`.
-
-## Технологии
-
-- React 18
-- Vite
-- CSS3 (с CSS переменными)
-- JavaScript (ES6+)
-
-## Лицензия
-
-© 2024 Chef Muslim. Все права защищены.
-
+See [LICENSE](LICENSE).
